@@ -1,12 +1,12 @@
-import SimpleLightbox from 'simplelightbox';
-import 'simplelightbox/dist/simple-lightbox.min.css';
+import GLightbox from 'glightbox';
+import 'glightbox/dist/css/glightbox.min.css';
 
 const gallery = document.querySelector('.gallery');
 const loader = document.querySelector('.loader');
 
-const lightbox = new SimpleLightbox('.gallery a', {
-  captionsData: 'alt',
-  captionDelay: 250,
+const lightbox = GLightbox({
+  selector: '.gallery a',
+  loop: true,
 });
 
 export function createGallery(images) {
@@ -22,7 +22,7 @@ export function createGallery(images) {
         downloads,
       }) => `
       <li class="gallery-item">
-        <a class="gallery-link" href="${largeImageURL}">
+        <a class="gallery-link" href="${largeImageURL}" data-description="${tags}">
           <img
             class="gallery-image"
             src="${webformatURL}"
@@ -41,9 +41,8 @@ export function createGallery(images) {
     .join('');
 
   gallery.insertAdjacentHTML('beforeend', markup);
-  lightbox.refresh();
+  lightbox.reload();
 }
-
 export function clearGallery() {
   gallery.innerHTML = '';
 }
